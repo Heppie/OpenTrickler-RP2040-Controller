@@ -112,10 +112,12 @@ int main(void) {
     failed += run("jm science, a frame cut short by the next: counted bad", &jm_science_scale_make,
                   "\r\nE  +   12.345 g  \r\nE  +   1E  -    0.002 g  \r\n", jm, 3);
 
-    // The Kern's frame is 18 bytes, its sign in the second: a line of another length is counted bad
-    const float kern[] = {12.345f, -0.02f, NAN, NAN};
-    failed += run("kern, its frames, and a line cut short", &kern_scale_make,
-                  "\n      12.345 GN \r\n -      0.02 GN \r\n12.3\r\n                \r\n", kern, 4);
+    // The Kern PCB 100-3 v1, lines as one sent them: stable, unstable (no unit), negative; then the manual's error
+    // line, a line cut short, and two run together
+    const float kern[] = {123.06f, 123.04f, -123.16f, -123.1f, NAN, NAN, NAN};
+    failed += run("kern, its lines, and those that are no weight", &kern_scale_make,
+                  "\n       123.06 gn \r\n       123.04 \r\n     - 123.16 gn \r\n     - 123.10 \r\n"
+                  "       Error\r\n3.06 gn \r\n       123.       123.06 gn \r\n", kern, 7);
 
     // The A&D, as on the bench: whole frames read, a line of another length counted bad, a blank line no frame
     const float and_fxi[] = {192.18f, NAN, -0.02f};
