@@ -61,6 +61,43 @@ static int run(const char *name, const scale_make_t *make, const char *stream, c
 }
 
 
+// What the Kern's driver calls of the scale and the chip, stood in for
+static uint64_t kern_now_us = 0;
+static uint32_t kern_zero_count = 0;
+static int kern_t_sent = 0;
+void scale_write(const char *command, size_t len) { (void) command; (void) len; kern_t_sent++; }
+uint32_t scale_get_zero_count(void) { return kern_zero_count; }
+uint64_t chip_time_us(void) { return kern_now_us; }
+void vTaskDelay(uint32_t ticks) { kern_now_us += ticks * 1000u; }
+
+
+// Readings of `frame` every 0.5 s for `seconds`; how many "t" were sent meanwhile
+static int kern_read_for(const char *frame, int seconds) {
+    kern_t_sent = 0;
+    for (int i = 0; i < seconds * 2; i++) {
+        kern_now_us += 500000u;
+        kern_scale_make.parse(frame, strlen(frame));
+    }
+    return kern_t_sent;
+}
+
+
+static int kern_zero_retries(void) {
+    const char *loaded = "     - 123.16 gn \r\n";
+    const char *zeroed = "         0.00 gn \r\n";
+    int before = kern_read_for(loaded, 3);      // no zero asked
+    kern_zero_count++;
+    int asked = kern_read_for(loaded, 2);       // at once, then after the pause and its 0.5 s
+    int landed = kern_read_for(zeroed, 2) + kern_read_for(loaded, 5);
+    kern_zero_count++;
+    int never = kern_read_for(loaded, 40);      // gives up at 15 s
+    int ok = before == 0 && asked >= 1 && landed == 0 && never >= 3 && never <= 5;
+    printf("%s kern, zero retried: %d before, %d asked, %d once zeroed, %d never zeroing\n",
+           ok ? "PASS" : "FAIL", before, asked, landed, never);
+    return ok ? 0 : 1;
+}
+
+
 int main(void) {
     int failed = 0;
 
@@ -118,6 +155,9 @@ int main(void) {
     failed += run("kern, its lines, and those that are no weight", &kern_scale_make,
                   "\n       123.06 gn \r\n       123.04 \r\n     - 123.16 gn \r\n     - 123.10 \r\n"
                   "       Error\r\n3.06 gn \r\n       123.       123.06 gn \r\n", kern, 7);
+
+    // The Kern's zero: "t" again after a pause until a reading of zero, and never after 15 s
+    failed += kern_zero_retries();
 
     // The A&D, as on the bench: whole frames read, a line of another length counted bad, a blank line no frame
     const float and_fxi[] = {192.18f, NAN, -0.02f};
