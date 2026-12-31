@@ -4,8 +4,9 @@
 #include "scale_make.h"
 
 /*
-    Kern PCB 100-3, version 1 (v1): asked for each reading ("w"), and tared to zero ("t"). Neither command takes a
-    line ending. A reading is 18 bytes, its CR LF included, with a minus in the second byte of the header.
+    Kern PCB 100-3, version 1 (v1): asked for each reading ("w"), and tared to zero ("t"). Neither command takes
+    a line ending. Other versions of the PCB 100-3 use different serial commands, so this make is for v1 alone.
+    A reading is 18 bytes, its CR LF included, with a minus in the second byte of the header.
 */
 typedef union {
     struct __attribute__((__packed__)){

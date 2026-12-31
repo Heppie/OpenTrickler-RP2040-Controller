@@ -121,7 +121,7 @@ int main()
     scale_register_make(SCALE_DRIVER_SARTORIUS, &sartorius_scale_make);
     scale_register_make(SCALE_DRIVER_GENERIC_DRV, &generic_scale_make);
     scale_register_make(SCALE_DRIVER_FA_EN, &fa_en_scale_make);
-    scale_register_make(SCALE_DRIVER_KERN_PCB, &kern_scale_make);
+    scale_register_make(SCALE_DRIVER_KERN_PCB_V1, &kern_scale_make);
     scale_init();
 
     // Initialize charge mode settings; the simulated scale is told where a throw's target is read

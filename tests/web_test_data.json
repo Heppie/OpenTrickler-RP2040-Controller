@@ -1249,8 +1249,8 @@
         "label": "FA-E/EN"
        },
        {
-        "value": "kern_pcb",
-        "label": "Kern PCB"
+        "value": "kern_pcb_v1",
+        "label": "Kern PCB v1"
        },
        {
         "value": "simulated",
