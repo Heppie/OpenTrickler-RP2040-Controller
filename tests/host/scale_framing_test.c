@@ -112,6 +112,11 @@ int main(void) {
     failed += run("jm science, a frame cut short by the next: counted bad", &jm_science_scale_make,
                   "\r\nE  +   12.345 g  \r\nE  +   1E  -    0.002 g  \r\n", jm, 3);
 
+    // The Kern's frame is 18 bytes, its sign in the second: a line of another length is counted bad
+    const float kern[] = {12.345f, -0.02f, NAN, NAN};
+    failed += run("kern, its frames, and a line cut short", &kern_scale_make,
+                  "\n      12.345 GN \r\n -      0.02 GN \r\n12.3\r\n                \r\n", kern, 4);
+
     // The A&D, as on the bench: whole frames read, a line of another length counted bad, a blank line no frame
     const float and_fxi[] = {192.18f, NAN, -0.02f};
     failed += run("a&d, its frames", &and_fxi_scale_make,

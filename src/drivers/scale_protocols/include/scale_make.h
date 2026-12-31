@@ -75,6 +75,7 @@ extern const scale_make_t radwag_ps_r2_scale_make;
 extern const scale_make_t sartorius_scale_make;
 extern const scale_make_t generic_scale_make;
 extern const scale_make_t fa_en_scale_make;
+extern const scale_make_t kern_scale_make;
 
 #ifdef __cplusplus
 }

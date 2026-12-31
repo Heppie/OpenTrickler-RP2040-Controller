@@ -215,6 +215,9 @@ const char * get_scale_driver_string() {
         case SCALE_DRIVER_FA_EN:
             scale_driver_string = "FA-E/EN";
             break;
+        case SCALE_DRIVER_KERN_PCB:
+            scale_driver_string = "Kern PCB";
+            break;
         case SCALE_DRIVER_SIMULATED:
             scale_driver_string = "Simulated Scale";
             break;
@@ -241,6 +244,7 @@ static const setting_choice_t scale_driver_choices[] = {
     {.held = SCALE_DRIVER_SARTORIUS, .text = "sartorius", .label = "Sartorius"},
     {.held = SCALE_DRIVER_GENERIC_DRV, .text = "generic", .label = "Generic"},
     {.held = SCALE_DRIVER_FA_EN, .text = "fa_en", .label = "FA-E/EN"},
+    {.held = SCALE_DRIVER_KERN_PCB, .text = "kern_pcb", .label = "Kern PCB"},
     {.held = SCALE_DRIVER_SIMULATED, .text = "simulated", .label = "Simulated (no scale)", .short_label = "Simulated"},
 };
 

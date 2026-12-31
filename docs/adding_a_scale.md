@@ -73,7 +73,7 @@ A scale that answers its commands (a request, a zero) sends those answers on the
 
 ## 5. Wire it in
 
-1. **Its number.** Add the make to `scale_driver_t` in [`scale.h`](../src/services/scale/include/scale.h) with the next free value. Today that is **10**; 100 is the simulated scale. This number is stored in each unit's EEPROM, so a value is never renumbered or reused: check that no release used it (`git show <tag>:src/scale.h` for v1 tags), as [AGENTS.md](../AGENTS.md) explains. `tests/release_records.py` checks this in CI.
+1. **Its number.** Add the make to `scale_driver_t` in [`scale.h`](../src/services/scale/include/scale.h) with the next free value. Today that is **11**; 100 is the simulated scale. This number is stored in each unit's EEPROM, so a value is never renumbered or reused: check that no release used it (`git show <tag>:src/scale.h` for v1 tags), as [AGENTS.md](../AGENTS.md) explains. `tests/release_records.py` checks this in CI.
 2. **Its file.** Add the `.c` file to `SRCS` in `src/drivers/scale_protocols/CMakeLists.txt`, and its `extern const scale_make_t ...;` line to `scale_make.h`.
 3. **Register it.** In [`src/app/app/app.c`](../src/app/app/app.c), next to the others: `scale_register_make(SCALE_DRIVER_<NAME>, &<name>_scale_make);`.
 4. **Name it.** In [`scale.c`](../src/services/scale/scale.c), add a row to `scale_driver_choices` (the name the API uses, in lower case, and the label people see) and a case to `get_scale_driver_string`. The screen's menu, the web page and the API's schema all take the new make from that table; nothing else names it.

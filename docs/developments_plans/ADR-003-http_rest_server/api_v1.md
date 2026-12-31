@@ -369,7 +369,7 @@ The two are stored as one block, so they are saved together, and each one's `sav
 
 | Field | Type | Limits | When | Today |
 |---|---|---|---|---|
-| `driver` | choice | and_fxi, steinberg_sbs, gng_jjb, ussolid_jfdbs, jm_science, creedmoor, radwag_ps_r2, sartorius, generic, fa_en, simulated | at restart (the reader task is made once; ADR-006). The stored choice: a test stand-in never shows here | `s0` (an index; an unknown one was stored) |
+| `driver` | choice | and_fxi, steinberg_sbs, gng_jjb, ussolid_jfdbs, jm_science, creedmoor, radwag_ps_r2, sartorius, generic, fa_en, kern_pcb, simulated | at restart (the reader task is made once; ADR-006). The stored choice: a test stand-in never shows here | `s0` (an index; an unknown one was stored) |
 | `baud` | choice | 4800, 9600, 19200 | now | `s1` (an index; an unknown one set 0 baud) |
 | `format` | choice | 8n1, 7n1 | now | `s2` (an index) |
 | `settle_ms` | number or null | 0 to 30,000 ms; null: never calibrated. How long a small change takes from the reading's first move to its rest (ADR-009, step 1) | now | new |

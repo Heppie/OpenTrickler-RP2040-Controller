@@ -42,6 +42,7 @@ This is the firmware for the controller of the [OpenTrickler](https://github.com
 | Radwag R series | ✔️ | ✔️ | 9600 baud, 8N1 |
 | Sartorius | ✔️ | ❌ (not yet, but doable) | 9600 baud, **7N1** |
 | FA-E / FA-EN series (aelabgroup) | ✔️ | ❌ | 4800 baud or faster (the balance's default is 1200), 8N1 |
+| Kern PCB series (PCB 100-3) | ✔️ | ✔️ | As the scale sends (4800 to 19200 baud) |
 | Generic (the first number on each line) | ✔️ | ❌ | As the scale sends |
 
 Setting a scale up for the OpenTrickler: [A&D FX-i](manuals/Scale-Settings) ([PDF](manuals/OpenTrickler%20manual%20for%20ADFX%20scale.pdf)), [G&G](manuals/configure_g&g_scales.md).
