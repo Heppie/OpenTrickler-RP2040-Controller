@@ -4,7 +4,7 @@
 #include "scale_make.h"
 
 /*
-    Kern PCB series (PCB 100-3): asked for each reading ("w"), and tared to zero ("t"). Neither command takes a
+    Kern PCB 100-3, version 1 (v1): asked for each reading ("w"), and tared to zero ("t"). Neither command takes a
     line ending. A reading is 18 bytes, its CR LF included, with a minus in the second byte of the header.
 */
 typedef union {
